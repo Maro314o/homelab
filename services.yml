@@ -1,19 +1,4 @@
 services:
-  searxng:
-    image: searxng/searxng:latest
-    container_name: searxng
-    restart: unless-stopped
-    environment:
-      - BASE_URL=https://searx.${MY_DOMAIN}
-    volumes:
-      - ./configs/searxng:/etc/searxng
-    labels:
-      - "traefik.http.routers.searx.rule=Host(`searx.${MY_DOMAIN}`)" 
-    depends_on:
-      - traefik
-    networks:
-      - cloudflare_tunnel
-
   gotify:
     image: gotify/server
     container_name: gotify

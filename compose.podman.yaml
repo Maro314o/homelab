@@ -30,11 +30,6 @@ services:
     ports: !override
       - "2222:22"
 
-  # Conservato per un eventuale ripristino; non avviato normalmente.
-  searxng:
-    profiles: [legacy-search]
-    userns_mode: "keep-id:uid=977,gid=977"
-
   omnisearch:
     image: localhost/omnisearch:e5a836e
     container_name: omnisearch
