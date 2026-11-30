@@ -142,6 +142,7 @@ services:
 
   omnisearch:
     image: localhost/omnisearch:e5a836e
+    pull_policy: never
     container_name: omnisearch
     restart: unless-stopped
     volumes:
