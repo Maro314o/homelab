@@ -23,7 +23,7 @@ services:
       - "--entrypoints.web.address=:80"
       - "--entrypoints.web.forwardedheaders.trustedips=10.89.10.201/32"
     volumes:
-      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+      - "/run/user/1000/podman/podman.sock:/var/run/docker.sock:ro"
     depends_on:
       - cloudflare-tunnel
 

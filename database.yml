@@ -1,5 +1,6 @@
 services:
   bookstack_db:
+    userns_mode: keep-id
     image: lscr.io/linuxserver/mariadb:latest
     container_name: bookstack_db
     environment:

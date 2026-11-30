@@ -7,6 +7,9 @@ include:
 
 networks:
    cloudflare_tunnel:
+      ipam:
+         config:
+            - subnet: 10.89.10.0/24
    shared:
       external: true
       name: local-shared

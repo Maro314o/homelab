@@ -1,5 +1,6 @@
 services:
     huginn:
+      userns_mode: "keep-id:uid=1001,gid=0"
       image: ghcr.io/huginn/huginn
       container_name: huginn
       restart: unless-stopped

@@ -18,6 +18,7 @@ services:
     image: codeberg.org/forgejo/forgejo:15.0.2
     container_name: forgejo
     environment:
+      - FORGEJO__server__SSH_PORT=2222
       - USER_UID=1000
       - USER_GID=1000
       - FORGEJO__server__ROOT_URL=https://forgejo.${MY_DOMAIN}
@@ -26,7 +27,7 @@ services:
       - ./data/forgejo:/data
       - /etc/localtime:/etc/localtime:ro
     ports:
-      - '222:22'
+      - '2222:22'
     labels:
       - "traefik.http.routers.forgejo.rule=Host(`forgejo.${MY_DOMAIN}`)" 
       - "traefik.http.services.forgejo.loadbalancer.server.port=3000"
@@ -36,7 +37,13 @@ services:
       - cloudflare_tunnel
 
 
-  bookstack: 
+  bookstack:
+    # Cache Laravel scrivibile dall’utente rootless, ricreata a ogni avvio.
+    tmpfs:
+      - /app/www/bootstrap/cache:rw,mode=0777
+    userns_mode: keep-id
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: "0"
     image: lscr.io/linuxserver/bookstack:latest
     container_name: bookstack 
     environment: 
@@ -80,7 +87,7 @@ services:
       NEXTCLOUD_TRUSTED_DOMAINS: nextcloud${MY_DOMAIN}
       OVERWRITEPROTOCOL: https
       OVERWRITECLIURL: https://nextcloud.${MY_DOMAIN}
-      TRUSTED_PROXIES: 172.18.0.0/16
+      TRUSTED_PROXIES: 10.89.10.0/24
     depends_on:
       - traefik
     networks:
@@ -117,3 +124,33 @@ services:
       #- traefik
     #networks:
       #- cloudflare_tunnel
+
+  nginx:
+    image: docker.io/library/nginx:1-alpine
+    container_name: nginx
+    restart: unless-stopped
+    volumes:
+      - ./data/nginx:/usr/share/nginx/html:ro
+      - ./configs/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    labels:
+      - "traefik.http.routers.nginx.rule=Host(`stuff.${MY_DOMAIN}`)"
+      - "traefik.http.services.nginx.loadbalancer.server.port=80"
+    depends_on:
+      - traefik
+    networks:
+      - cloudflare_tunnel
+
+  omnisearch:
+    image: localhost/omnisearch:e5a836e
+    container_name: omnisearch
+    restart: unless-stopped
+    volumes:
+      - ./configs/omnisearch/config.ini:/app/config.ini:ro
+      - ./configs/omnisearch/locales:/app/locales:ro
+    labels:
+      - "traefik.http.routers.omnisearch.rule=Host(`search.${MY_DOMAIN}`)"
+      - "traefik.http.services.omnisearch.loadbalancer.server.port=8087"
+    depends_on:
+      - traefik
+    networks:
+      - cloudflare_tunnel
