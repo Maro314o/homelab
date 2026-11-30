@@ -139,19 +139,3 @@ services:
       - traefik
     networks:
       - cloudflare_tunnel
-
-  omnisearch:
-    image: localhost/omnisearch:e5a836e
-    pull_policy: never
-    container_name: omnisearch
-    restart: unless-stopped
-    volumes:
-      - ./configs/omnisearch/config.ini:/app/config.ini:ro
-      - ./configs/omnisearch/locales:/app/locales:ro
-    labels:
-      - "traefik.http.routers.omnisearch.rule=Host(`search.${MY_DOMAIN}`)"
-      - "traefik.http.services.omnisearch.loadbalancer.server.port=8087"
-    depends_on:
-      - traefik
-    networks:
-      - cloudflare_tunnel
