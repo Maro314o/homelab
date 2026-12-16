@@ -20,10 +20,12 @@ services:
     restart: unless-stopped
     command:
       - "--providers.docker=true"      
+      - "--providers.file.directory=/etc/traefik/dynamic"
       - "--entrypoints.web.address=:80"
       - "--entrypoints.web.forwardedheaders.trustedips=10.89.10.201/32"
     volumes:
       - "/run/user/1000/podman/podman.sock:/var/run/docker.sock:ro"
+      - "./configs/traefik/dynamic:/etc/traefik/dynamic:ro"
     depends_on:
       - cloudflare-tunnel
 
