@@ -8,9 +8,8 @@ Network=docker-lab_cloudflare_tunnel
 IP=10.89.10.201
 AddHost=host.docker.internal:host-gateway
 Exec=tunnel --no-autoupdate run
-EnvironmentFile=%t/lab-cloudflare-tunnel.fifo
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/cloudflare-tunnel.env
 [Service]
 Restart=always
 RestartSec=10
 TimeoutStartSec=180
-ExecStartPre=/usr/bin/systemctl --user start lab-env@cloudflare-tunnel.service

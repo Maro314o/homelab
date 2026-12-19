@@ -12,9 +12,8 @@ Volume=%h/home-lab-stacks/home-lab-services/./data/arcane:/app/data
 Volume=%h/home-lab-stacks/home-lab-services/../:/app/data/projects/
 Environment=PUID=1000
 Environment=PGID=1000
-EnvironmentFile=%t/lab-arcane.fifo
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/arcane.env
 [Service]
 Restart=always
 RestartSec=10
 TimeoutStartSec=180
-ExecStartPre=/usr/bin/systemctl --user start lab-env@arcane.service

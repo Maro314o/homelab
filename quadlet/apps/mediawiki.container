@@ -9,9 +9,8 @@ Volume=docker-lab_wiki_images:/var/www/html/images
 Volume=docker-lab_wiki_data:/var/www/data
 Volume=%h/home-lab-stacks/home-lab-services/./data/mediawiki/extensions:/var/www/html/extensions
 Volume=%h/home-lab-stacks/home-lab-services/./configs/mediawiki/LocalSettings.php:/var/www/html/LocalSettings.php
-EnvironmentFile=%t/lab-mediawiki.fifo
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/mediawiki.env
 [Service]
 Restart=always
 RestartSec=10
 TimeoutStartSec=180
-ExecStartPre=/usr/bin/systemctl --user start lab-env@mediawiki.service

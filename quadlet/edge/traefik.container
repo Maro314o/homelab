@@ -11,10 +11,9 @@ PublishPort=192.168.10.2:80:80
 PublishPort=192.168.10.2:443:443
 Volume=%h/home-lab-stacks/home-lab-services/./configs/traefik/dynamic:/etc/traefik/dynamic:ro
 Volume=%h/home-lab-stacks/home-lab-services/./configs/traefik/acme.json:/acme/acme.json
-EnvironmentFile=%t/lab-traefik.fifo
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/traefik.env
 [Service]
 Restart=always
 RestartSec=10
 TimeoutStartSec=180
-ExecStartPre=/usr/bin/systemctl --user start lab-env@traefik.service
-EnvironmentFile=%h/home-lab-stacks/home-lab-services/.env
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/acme.env

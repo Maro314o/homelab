@@ -16,9 +16,8 @@ Environment=TZ=Europe/Rome
 Environment=APP_URL=https://bookstack.maro314o.qzz.io
 Environment=DB_HOST=127.0.0.1
 Environment=DB_DATABASE=bookstack_db
-EnvironmentFile=%t/lab-bookstack.fifo
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/bookstack.env
 [Service]
 Restart=always
 RestartSec=10
 TimeoutStartSec=180
-ExecStartPre=/usr/bin/systemctl --user start lab-env@bookstack.service

@@ -11,9 +11,8 @@ Environment=NEXTCLOUD_TRUSTED_DOMAINS=nextcloud.maro314o.qzz.io
 Environment=OVERWRITEPROTOCOL=https
 Environment=OVERWRITECLIURL=https://nextcloud.maro314o.qzz.io
 Environment=TRUSTED_PROXIES=10.89.10.0/24
-EnvironmentFile=%t/lab-nextcloud.fifo
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/nextcloud.env
 [Service]
 Restart=always
 RestartSec=10
 TimeoutStartSec=180
-ExecStartPre=/usr/bin/systemctl --user start lab-env@nextcloud.service

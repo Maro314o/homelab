@@ -11,9 +11,8 @@ Environment=PUID=1000
 Environment=PGID=1000
 Environment=TZ=Europe/Rome
 Environment=MYSQL_DATABASE=bookstack_db
-EnvironmentFile=%t/lab-bookstack_db.fifo
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/bookstack_db.env
 [Service]
 Restart=always
 RestartSec=10
 TimeoutStartSec=180
-ExecStartPre=/usr/bin/systemctl --user start lab-env@bookstack_db.service
