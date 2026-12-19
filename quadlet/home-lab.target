@@ -1,0 +1,4 @@
+[Unit]
+Wants=lab-edge.target books-pod.service gotify.service forgejo.service nextcloud.service mediawiki.service nginx.service huginn.service homeassistant.service arcane.service
+[Install]
+WantedBy=default.target

@@ -1,0 +1,14 @@
+[Unit]
+PartOf=home-lab.target
+[Container]
+Image=ghcr.io/home-assistant/home-assistant:stable
+ContainerName=homeassistant
+Pull=never
+Network=docker-lab_cloudflare_tunnel
+Volume=%h/home-lab-stacks/home-lab-services/./configs/home-assistant/:/config
+Volume=/etc/localtime:/etc/localtime:ro
+Environment=TZ=Europe/Rome
+[Service]
+Restart=always
+RestartSec=10
+TimeoutStartSec=180

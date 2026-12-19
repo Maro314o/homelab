@@ -1,0 +1,16 @@
+[Unit]
+PartOf=lab-edge.target
+[Container]
+Image=docker.io/cloudflare/cloudflared:latest
+ContainerName=cloudflare-tunnel
+Pull=never
+Network=docker-lab_cloudflare_tunnel
+IP=10.89.10.201
+AddHost=host.docker.internal:host-gateway
+Exec=tunnel --no-autoupdate run
+EnvironmentFile=%t/lab-cloudflare-tunnel.fifo
+[Service]
+Restart=always
+RestartSec=10
+TimeoutStartSec=180
+ExecStartPre=/usr/bin/systemctl --user start lab-env@cloudflare-tunnel.service

@@ -1,0 +1,16 @@
+[Unit]
+PartOf=home-lab.target
+[Container]
+Image=ghcr.io/huginn/huginn:latest
+ContainerName=huginn
+Pull=never
+Network=docker-lab_cloudflare_tunnel
+UserNS=keep-id:uid=1001,gid=0
+User=1001
+Volume=docker-lab_huginn_data:/var/lib/mysql
+Environment=TZ=Europe/Rome
+Environment=ALLOW_SIGNUP=false
+[Service]
+Restart=always
+RestartSec=10
+TimeoutStartSec=180

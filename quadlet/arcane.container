@@ -1,0 +1,20 @@
+[Unit]
+PartOf=home-lab.target
+Requires=podman.socket
+After=podman.socket
+[Container]
+Image=ghcr.io/getarcaneapp/arcane:latest
+ContainerName=arcane
+Pull=never
+Network=docker-lab_cloudflare_tunnel
+Volume=%t/podman/podman.sock:/var/run/docker.sock
+Volume=%h/home-lab-stacks/home-lab-services/./data/arcane:/app/data
+Volume=%h/home-lab-stacks/home-lab-services/../:/app/data/projects/
+Environment=PUID=1000
+Environment=PGID=1000
+EnvironmentFile=%t/lab-arcane.fifo
+[Service]
+Restart=always
+RestartSec=10
+TimeoutStartSec=180
+ExecStartPre=/usr/bin/systemctl --user start lab-env@arcane.service

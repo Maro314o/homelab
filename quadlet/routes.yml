@@ -1,0 +1,100 @@
+http:
+  middlewares:
+    nextcloud-headers:
+      headers:
+        customRequestHeaders:
+          X-Forwarded-Proto: https
+  routers:
+    arcane:
+      entryPoints:
+      - web
+      - websecure
+      rule: Host(`arcane.maro314o.qzz.io`)
+      service: arcane
+    bookstack:
+      entryPoints:
+      - web
+      - websecure
+      rule: Host(`bookstack.maro314o.qzz.io`)
+      service: bookstack
+    forgejo:
+      entryPoints:
+      - web
+      - websecure
+      rule: Host(`forgejo.maro314o.qzz.io`)
+      service: forgejo
+    gotify:
+      entryPoints:
+      - web
+      - websecure
+      rule: Host(`gotify.maro314o.qzz.io`)
+      service: gotify
+    homeassistant:
+      entryPoints:
+      - web
+      - websecure
+      rule: Host(`home-assistant.maro314o.qzz.io`)
+      service: homeassistant
+    huginn:
+      entryPoints:
+      - web
+      - websecure
+      rule: Host(`huginn.maro314o.qzz.io`)
+      service: huginn
+    mediawiki:
+      entryPoints:
+      - web
+      - websecure
+      rule: Host(`wiki.maro314o.qzz.io`)
+      service: mediawiki
+    nextcloud:
+      entryPoints:
+      - web
+      - websecure
+      middlewares:
+      - nextcloud-headers
+      rule: Host(`nextcloud.maro314o.qzz.io`)
+      service: nextcloud
+    nginx:
+      entryPoints:
+      - web
+      - websecure
+      rule: Host(`stuff.maro314o.qzz.io`)
+      service: nginx
+  services:
+    arcane:
+      loadBalancer:
+        servers:
+        - url: http://arcane:3552
+    bookstack:
+      loadBalancer:
+        servers:
+        - url: http://bookstack:80
+    forgejo:
+      loadBalancer:
+        servers:
+        - url: http://forgejo:3000
+    gotify:
+      loadBalancer:
+        servers:
+        - url: http://gotify:80
+    homeassistant:
+      loadBalancer:
+        servers:
+        - url: http://homeassistant:8123
+    huginn:
+      loadBalancer:
+        servers:
+        - url: http://huginn:3000
+    mediawiki:
+      loadBalancer:
+        servers:
+        - url: http://mediawiki:80
+    nextcloud:
+      loadBalancer:
+        servers:
+        - url: http://nextcloud:80
+    nginx:
+      loadBalancer:
+        servers:
+        - url: http://nginx:80

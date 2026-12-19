@@ -1,0 +1,7 @@
+[Unit]
+PartOf=home-lab.target
+[Pod]
+PodName=books
+Network=docker-lab_cloudflare_tunnel
+NetworkAlias=bookstack
+PodmanArgs=--userns=keep-id --sysctl=net.ipv4.ip_unprivileged_port_start=0

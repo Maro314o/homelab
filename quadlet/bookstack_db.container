@@ -1,0 +1,19 @@
+[Unit]
+PartOf=home-lab.target
+[Container]
+Image=lscr.io/linuxserver/mariadb:latest
+ContainerName=bookstack_db
+Pull=never
+Pod=books.pod
+User=1000:1000
+Volume=%h/home-lab-stacks/home-lab-services/./data/bookstack_db_data:/config
+Environment=PUID=1000
+Environment=PGID=1000
+Environment=TZ=Europe/Rome
+Environment=MYSQL_DATABASE=bookstack_db
+EnvironmentFile=%t/lab-bookstack_db.fifo
+[Service]
+Restart=always
+RestartSec=10
+TimeoutStartSec=180
+ExecStartPre=/usr/bin/systemctl --user start lab-env@bookstack_db.service

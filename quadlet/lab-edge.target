@@ -1,0 +1,3 @@
+[Unit]
+PartOf=home-lab.target
+Wants=traefik.service cloudflare-tunnel.service

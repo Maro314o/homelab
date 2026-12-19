@@ -1,0 +1,17 @@
+[Unit]
+PartOf=home-lab.target
+[Container]
+Image=docker.io/library/mediawiki:1.46.0
+ContainerName=mediawiki
+Pull=never
+Network=docker-lab_cloudflare_tunnel
+Volume=docker-lab_wiki_images:/var/www/html/images
+Volume=docker-lab_wiki_data:/var/www/data
+Volume=%h/home-lab-stacks/home-lab-services/./data/mediawiki/extensions:/var/www/html/extensions
+Volume=%h/home-lab-stacks/home-lab-services/./configs/mediawiki/LocalSettings.php:/var/www/html/LocalSettings.php
+EnvironmentFile=%t/lab-mediawiki.fifo
+[Service]
+Restart=always
+RestartSec=10
+TimeoutStartSec=180
+ExecStartPre=/usr/bin/systemctl --user start lab-env@mediawiki.service

@@ -1,0 +1,14 @@
+[Unit]
+PartOf=home-lab.target
+[Container]
+Image=docker.io/gotify/server:latest
+ContainerName=gotify
+Pull=never
+Network=docker-lab_cloudflare_tunnel
+Volume=%h/home-lab-stacks/home-lab-services/./data/gotify:/app/data
+EnvironmentFile=%t/lab-gotify.fifo
+[Service]
+Restart=always
+RestartSec=10
+TimeoutStartSec=180
+ExecStartPre=/usr/bin/systemctl --user start lab-env@gotify.service
