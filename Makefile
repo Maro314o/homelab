@@ -7,8 +7,8 @@ status:
 validate:
 	@QUADLET_UNIT_DIRS=$(CURDIR)/quadlet /usr/libexec/podman/quadlet --user --dryrun >/dev/null
 install: validate
-	@bash quadlet/install.sh
-	@install -m 644 quadlet/routes.yml configs/traefik/dynamic/lab.yml
+	@bash scripts/install.sh
+	@install -m 644 quadlet/edge/routes.yml configs/traefik/dynamic/lab.yml
 	@systemctl --user enable home-lab.target
 start stop restart:
 	systemctl --user $@ $(SERVICE)
@@ -18,8 +18,8 @@ apply: install
 logs:
 	journalctl --user -u $(SERVICE) -f
 health:
-	@bash quadlet/check.sh
+	@bash scripts/check.sh
 update:
-	@test -f quadlet/$(SERVICE).container
-	podman pull "$$(sed -n 's/^Image=//p' quadlet/$(SERVICE).container)"
+	@test -f quadlet/*/$(SERVICE).container
+	podman pull "$$(sed -n 's/^Image=//p' quadlet/*/$(SERVICE).container)"
 	systemctl --user restart $(SERVICE)

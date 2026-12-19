@@ -2,7 +2,7 @@
 import os, socket, sys
 from pathlib import Path
 name = sys.argv[1]
-fields = Path('quadlet', name+'.map').read_text().splitlines()
+fields = Path('quadlet', 'env', name+'.map').read_text().splitlines()
 values = []
 for field in fields:
     key, source = field.split('=')

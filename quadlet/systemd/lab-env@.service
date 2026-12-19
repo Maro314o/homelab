@@ -2,6 +2,6 @@
 Type=notify
 WorkingDirectory=%h/home-lab-stacks/home-lab-services
 EnvironmentFile=%h/home-lab-stacks/home-lab-services/.env
-ExecStart=/usr/bin/python3 quadlet/envpipe.py %i
+ExecStart=/usr/bin/python3 scripts/envpipe.py %i
 RuntimeMaxSec=45
 UMask=0077

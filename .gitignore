@@ -23,3 +23,18 @@ configs/nginx/*
 
 # Documentazione operativa privata
 AGENTS.local.md
+
+# Local credentials, editor state and backups
+.env.*
+*.env
+*.sw?
+*~
+*.bak*
+*.pem
+*.key
+*.p12
+*.pfx
+*.credentials
+secrets/
+credentials/
+acme.json
