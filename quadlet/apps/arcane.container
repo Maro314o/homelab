@@ -12,8 +12,9 @@ Volume=%h/home-lab-stacks/home-lab-services/./data/arcane:/app/data
 Volume=%h/home-lab-stacks/home-lab-services/../:/app/data/projects/
 Environment=PUID=1000
 Environment=PGID=1000
-EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/arcane.env
+PodmanArgs=--env ENCRYPTION_KEY --env JWT_SECRET
 [Service]
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/secrets.env
 Restart=always
 RestartSec=10
 TimeoutStartSec=180

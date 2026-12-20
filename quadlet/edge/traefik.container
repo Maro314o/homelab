@@ -5,15 +5,17 @@ Image=docker.io/library/traefik:latest
 ContainerName=traefik
 Pull=never
 Network=docker-lab_cloudflare_tunnel
-IP=10.89.10.200
-Exec=--providers.file.directory=/etc/traefik/dynamic --entrypoints.web.address=:80 --entrypoints.web.forwardedheaders.trustedips=10.89.10.201/32 --entrypoints.websecure.address=:443 --certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL} --certificatesresolvers.letsencrypt.acme.storage=/acme/acme.json --certificatesresolvers.letsencrypt.acme.dnsChallenge.provider=cloudflare --certificatesresolvers.letsencrypt.acme.dnsChallenge.resolvers=1.1.1.1:53 --entrypoints.websecure.http.tls.certresolver=letsencrypt --entrypoints.websecure.http.tls.domains[0].main=maro314o.qzz.io --entrypoints.websecure.http.tls.domains[0].sans=*.maro314o.qzz.io
-PublishPort=192.168.10.2:80:80
-PublishPort=192.168.10.2:443:443
-Volume=%h/home-lab-stacks/home-lab-services/./configs/traefik/dynamic:/etc/traefik/dynamic:ro
+IP=${TRAEFIK_IP}
+Volume=%h/home-lab-stacks/home-lab-services/credentials/router.pem:/etc/traefik/router.pem:ro
+Exec=--providers.file.watch=true --providers.file.directory=/etc/traefik/dynamic --entrypoints.web.address=:80 --entrypoints.web.forwardedheaders.trustedips=${TUNNEL_IP}/32 --entrypoints.websecure.address=:443 --certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL} --certificatesresolvers.letsencrypt.acme.storage=/acme/acme.json --certificatesresolvers.letsencrypt.acme.dnsChallenge.provider=cloudflare --certificatesresolvers.letsencrypt.acme.dnsChallenge.resolvers=1.1.1.1:53 --entrypoints.websecure.http.tls.certresolver=letsencrypt --entrypoints.websecure.http.tls.domains[0].main=${BASE_DOMAIN} --entrypoints.websecure.http.tls.domains[0].sans=*.${BASE_DOMAIN}
+PublishPort=${LAN_IP}:80:80
+PublishPort=${LAN_IP}:443:443
+Volume=%h/home-lab-stacks/home-lab-services/quadlet/edge/traefik.d:/etc/traefik/dynamic:ro
 Volume=%h/home-lab-stacks/home-lab-services/./configs/traefik/acme.json:/acme/acme.json
-EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/traefik.env
+PodmanArgs=--env CLOUDFLARE_DNS_API_TOKEN --env CF_DNS_API_TOKEN --env CLOUDFLARE_API_TOKEN --env BASE_DOMAIN --env TRAEFIK_IP --env TUNNEL_IP --env ROUTER_IP
 [Service]
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/settings.env
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/secrets.env
 Restart=always
 RestartSec=10
 TimeoutStartSec=180
-EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/acme.env

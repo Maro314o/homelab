@@ -1,0 +1,14 @@
+[Unit]
+Description=Home Lab web
+PartOf=home-lab.target
+
+[Kube]
+Yaml=%h/home-lab-stacks/home-lab-services/quadlet/web/web.yaml
+Network=docker-lab_cloudflare_tunnel:alias=nginx
+ExitCodePropagation=all
+KubeDownForce=false
+
+[Service]
+Restart=always
+RestartSec=10
+TimeoutStartSec=180

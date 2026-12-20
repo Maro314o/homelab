@@ -1,0 +1,43 @@
+http:
+  routers:
+    luci-shortcut:
+      entryPoints: [web]
+      rule: '(Host(`router.lan`) || Host(`router.{{ env "BASE_DOMAIN" }}`)) && ClientIP(`{{ env "TRAEFIK_IP" }}/32`) && !HeaderRegexp(`CF-Ray`, `.+`) && !HeaderRegexp(`CF-Connecting-IP`, `.+`)'
+      middlewares: [luci-redirect]
+      service: noop@internal
+
+    luci-private:
+      entryPoints: [websecure]
+      rule: 'Host(`router.{{ env "BASE_DOMAIN" }}`) && ClientIP(`{{ env "TRAEFIK_IP" }}/32`) && !HeaderRegexp(`CF-Ray`, `.+`) && !HeaderRegexp(`CF-Connecting-IP`, `.+`)'
+      tls: {}
+      service: openwrt
+      middlewares: [luci-headers]
+
+  middlewares:
+    luci-redirect:
+      redirectRegex:
+        regex: '^https?://.*'
+        replacement: 'https://router.{{ env "BASE_DOMAIN" }}/'
+        permanent: false
+
+    luci-headers:
+      headers:
+        customResponseHeaders:
+          Cache-Control: no-store
+
+  services:
+    openwrt:
+      loadBalancer:
+        passHostHeader: true
+        serversTransport: openwrt
+        servers:
+          - url: https://{{ env "ROUTER_IP" }}:443
+
+  serversTransports:
+    openwrt:
+      serverName: router.lan
+      rootCAs:
+        - /etc/traefik/router.pem
+      forwardingTimeouts:
+        dialTimeout: 5s
+        responseHeaderTimeout: 120s

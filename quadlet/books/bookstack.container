@@ -13,11 +13,13 @@ Tmpfs=/app/www/bootstrap/cache:rw,mode=0777
 Environment=PUID=1000
 Environment=PGID=1000
 Environment=TZ=Europe/Rome
-Environment=APP_URL=https://bookstack.maro314o.qzz.io
+Environment=APP_URL=https://bookstack.${BASE_DOMAIN}
 Environment=DB_HOST=127.0.0.1
 Environment=DB_DATABASE=bookstack_db
-EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/bookstack.env
+PodmanArgs=--env APP_KEY --env DB_PASSWORD --env DB_USERNAME
 [Service]
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/settings.env
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/secrets.env
 Restart=always
 RestartSec=10
 TimeoutStartSec=180

@@ -9,43 +9,43 @@ http:
       entryPoints:
       - web
       - websecure
-      rule: Host(`arcane.maro314o.qzz.io`)
+      rule: Host(`arcane.{{ env "BASE_DOMAIN" }}`)
       service: arcane
     bookstack:
       entryPoints:
       - web
       - websecure
-      rule: Host(`bookstack.maro314o.qzz.io`)
+      rule: Host(`bookstack.{{ env "BASE_DOMAIN" }}`)
       service: bookstack
     forgejo:
       entryPoints:
       - web
       - websecure
-      rule: Host(`forgejo.maro314o.qzz.io`)
+      rule: Host(`forgejo.{{ env "BASE_DOMAIN" }}`)
       service: forgejo
     gotify:
       entryPoints:
       - web
       - websecure
-      rule: Host(`gotify.maro314o.qzz.io`)
+      rule: Host(`gotify.{{ env "BASE_DOMAIN" }}`)
       service: gotify
     homeassistant:
       entryPoints:
       - web
       - websecure
-      rule: Host(`home-assistant.maro314o.qzz.io`)
+      rule: Host(`home-assistant.{{ env "BASE_DOMAIN" }}`)
       service: homeassistant
     huginn:
       entryPoints:
       - web
       - websecure
-      rule: Host(`huginn.maro314o.qzz.io`)
+      rule: Host(`huginn.{{ env "BASE_DOMAIN" }}`)
       service: huginn
     mediawiki:
       entryPoints:
       - web
       - websecure
-      rule: Host(`wiki.maro314o.qzz.io`)
+      rule: Host(`wiki.{{ env "BASE_DOMAIN" }}`)
       service: mediawiki
     nextcloud:
       entryPoints:
@@ -53,13 +53,13 @@ http:
       - websecure
       middlewares:
       - nextcloud-headers
-      rule: Host(`nextcloud.maro314o.qzz.io`)
+      rule: Host(`nextcloud.{{ env "BASE_DOMAIN" }}`)
       service: nextcloud
     nginx:
       entryPoints:
       - web
       - websecure
-      rule: Host(`stuff.maro314o.qzz.io`)
+      rule: Host(`stuff.{{ env "BASE_DOMAIN" }}`) || Host(`{{ env "BASE_DOMAIN" }}`)
       service: nginx
   services:
     arcane:

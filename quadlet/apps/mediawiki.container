@@ -9,8 +9,9 @@ Volume=docker-lab_wiki_images:/var/www/html/images
 Volume=docker-lab_wiki_data:/var/www/data
 Volume=%h/home-lab-stacks/home-lab-services/./data/mediawiki/extensions:/var/www/html/extensions
 Volume=%h/home-lab-stacks/home-lab-services/./configs/mediawiki/LocalSettings.php:/var/www/html/LocalSettings.php
-EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/mediawiki.env
+PodmanArgs=--env MW_SECRET_KEY --env MW_UPGRADE_KEY
 [Service]
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/secrets.env
 Restart=always
 RestartSec=10
 TimeoutStartSec=180

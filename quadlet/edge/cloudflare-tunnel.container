@@ -5,11 +5,13 @@ Image=docker.io/cloudflare/cloudflared:latest
 ContainerName=cloudflare-tunnel
 Pull=never
 Network=docker-lab_cloudflare_tunnel
-IP=10.89.10.201
+IP=${TUNNEL_IP}
 AddHost=host.docker.internal:host-gateway
 Exec=tunnel --no-autoupdate run
-EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/cloudflare-tunnel.env
+PodmanArgs=--env TUNNEL_TOKEN
 [Service]
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/settings.env
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/secrets.env
 Restart=always
 RestartSec=10
 TimeoutStartSec=180

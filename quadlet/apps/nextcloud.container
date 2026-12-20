@@ -7,12 +7,14 @@ Pull=never
 Network=docker-lab_cloudflare_tunnel
 Volume=docker-lab_nextcloud_data:/var/www/html
 Environment=SQLITE_DATABASE=nextcloud
-Environment=NEXTCLOUD_TRUSTED_DOMAINS=nextcloud.maro314o.qzz.io
+Environment=NEXTCLOUD_TRUSTED_DOMAINS=nextcloud.${BASE_DOMAIN}
 Environment=OVERWRITEPROTOCOL=https
-Environment=OVERWRITECLIURL=https://nextcloud.maro314o.qzz.io
-Environment=TRUSTED_PROXIES=10.89.10.0/24
-EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/nextcloud.env
+Environment=OVERWRITECLIURL=https://nextcloud.${BASE_DOMAIN}
+Environment=TRUSTED_PROXIES=${PROXY_SUBNET}
+PodmanArgs=--env NEXTCLOUD_ADMIN_USER --env NEXTCLOUD_ADMIN_PASSWORD
 [Service]
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/settings.env
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/secrets.env
 Restart=always
 RestartSec=10
 TimeoutStartSec=180

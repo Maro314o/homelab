@@ -6,8 +6,9 @@ ContainerName=gotify
 Pull=never
 Network=docker-lab_cloudflare_tunnel
 Volume=%h/home-lab-stacks/home-lab-services/./data/gotify:/app/data
-EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/gotify.env
+PodmanArgs=--env GOTIFY_DEFAULTUSER_NAME --env GOTIFY_DEFAULTUSER_PASS
 [Service]
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/secrets.env
 Restart=always
 RestartSec=10
 TimeoutStartSec=180

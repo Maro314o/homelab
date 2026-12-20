@@ -1,0 +1,17 @@
+http:
+  routers:
+    onebeak-dot:
+      entryPoints: [web, websecure]
+      rule: 'Host(`onebeak.{{ env "BASE_DOMAIN" }}`) && Path(`/mcp/classeviva`) && ClientIP(`{{ env "TUNNEL_IP" }}/32`) && Header(`X-Forwarded-Proto`, `https`)'
+      service: onebeak-dot
+      middlewares: [onebeak-dot-limit]
+  middlewares:
+    onebeak-dot-limit:
+      rateLimit:
+        average: 8
+        burst: 32
+  services:
+    onebeak-dot:
+      loadBalancer:
+        servers:
+          - url: http://onebeak-dot:8080

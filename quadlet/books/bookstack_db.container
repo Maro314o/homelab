@@ -11,8 +11,9 @@ Environment=PUID=1000
 Environment=PGID=1000
 Environment=TZ=Europe/Rome
 Environment=MYSQL_DATABASE=bookstack_db
-EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/bookstack_db.env
+PodmanArgs=--env MYSQL_ROOT_PASSWORD --env MYSQL_USER --env MYSQL_PASSWORD
 [Service]
+EnvironmentFile=%h/home-lab-stacks/home-lab-services/credentials/secrets.env
 Restart=always
 RestartSec=10
 TimeoutStartSec=180

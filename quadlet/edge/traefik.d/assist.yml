@@ -1,0 +1,23 @@
+http:
+  routers:
+    assist:
+      entryPoints: [web, websecure]
+      rule: 'Host(`ai.{{ env "BASE_DOMAIN" }}`) && ClientIP(`{{ env "TUNNEL_IP" }}/32`) && Header(`X-Forwarded-Proto`, `https`)'
+      service: assist
+      middlewares: [assist-limit]
+    assist-lan:
+      entryPoints: [websecure]
+      rule: 'Host(`ai.{{ env "BASE_DOMAIN" }}`) && ClientIP(`{{ env "TRAEFIK_IP" }}/32`)'
+      service: assist
+      tls: {}
+      middlewares: [assist-limit]
+  middlewares:
+    assist-limit:
+      rateLimit:
+        average: 5
+        burst: 15
+  services:
+    assist:
+      loadBalancer:
+        servers:
+          - url: http://assist:8080
