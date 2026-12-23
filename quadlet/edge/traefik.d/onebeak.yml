@@ -2,7 +2,7 @@ http:
   routers:
     onebeak-dot:
       entryPoints: [web, websecure]
-      rule: 'Host(`onebeak.{{ env "BASE_DOMAIN" }}`) && Path(`/mcp/classeviva`) && ClientIP(`{{ env "TUNNEL_IP" }}/32`) && Header(`X-Forwarded-Proto`, `https`)'
+      rule: 'Host(`onebeak.{{ env "BASE_DOMAIN" }}`) && (Path(`/mcp`) || Path(`/control`) || PathRegexp(`^/mcp/[a-z0-9_-]+$`)) && ClientIP(`{{ env "TUNNEL_IP" }}/32`) && Header(`X-Forwarded-Proto`, `https`)'
       service: onebeak-dot
       middlewares: [onebeak-dot-limit]
   middlewares:
